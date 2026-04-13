@@ -1,0 +1,83 @@
+name: CI — Lint, Type-Check, Test, Security
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dev dependencies
+        run: pip install ruff black mypy
+      - name: Lint with Ruff
+        run: ruff check app/ tests/
+      - name: Format check with Black
+        run: black --check app/ tests/
+      - name: Type check with Mypy
+        run: mypy app/ --ignore-missing-imports
+
+  test:
+    needs: lint-and-type-check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB:       smarttour_test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 10s
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: Run test suite with coverage
+        env:
+          POSTGRES_URL:         postgresql+asyncpg://postgres:testpass@localhost/smarttour_test
+          INFLUX_URL:           http://localhost:8086
+          INFLUX_TOKEN:         test-token-ci
+          INFLUX_ORG:           smarttour
+          SECRET_KEY:           ci-secret-key
+          PSEUDONYM_SECRET_KEY: ci-pseudonym-key
+          GNEWS_API_KEY:        ""
+          OPENUV_API_KEY:       ""
+          ETH_NODE_URL:         http://localhost:8545
+          CONTRACT_ADDRESS:     "0x0000000000000000000000000000000000000000"
+          WALLET_PRIVATE_KEY:   "0x0000000000000000000000000000000000000000000000000000000000000001"
+        run: |
+          pytest tests/ -v \
+            --cov=app \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            --cov-fail-under=80
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+
+  security-scan:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Bandit security scan
+        run: |
+          pip install bandit
+          bandit -r app/ -ll -ii
+      - name: Run Safety vulnerability check
+        run: |
+          pip install safety
+          safety check -r requirements.txt

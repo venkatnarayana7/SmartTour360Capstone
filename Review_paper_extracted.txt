@@ -1,0 +1,517 @@
+SmartTour360: Ethical AI-Based Smart Tourism
+Ecosystem
+Review paper
+TicketKaru Project
+Abstract—Digital platforms are becoming more important to
+tourists pre-plan and book journeys, but existing systems rarely
+provide actual time, responsibly based safety and sustainability
+smarts at the point of decision-making [1]. In this paper,
+TicketKaru is presented a multi-tier high-level ethical artificial
+intelligence (AI) decision support system of interconnected Inter-
+net of Things (IoT) data, historical security based on blockchain
+and decentralized mesh networking to allow incident records,
+weather and pricing intelligence sustainable, transparent, and
+safe tourism [2], [3]. The core of TicketKaru is an elucidative,
+moral AI protection category module which combines real-time
+contextual information with long-term histories of incidents,
+to generate safety color-coded flags (Green, Yellow, Red) at
+the point of booking accompanied by dynamic pricing and
+sustainability scoring [4]. Applying a scenario based evaluation
+and parameterized measures of transparency accuracy, response
+[5]. The proposed ecosystem is based on time, sustainability index,
+and user trust illustrates the possibility to enhance awareness
+of travelers, enhance accountable tourism in line with the ethics
+and most current AI ethics and sustainable tourism policies (Koo
+2025; Pencarelli and Kavoura 2025) [6]. TicketKaru contributes
+a new ethical AI, blockchain, and edge/mesh tourism-related
+networking, fills the most important gaps in research: fairness [7].
+Clearly, ethically run AI-based systems of travel suggestions need
+to be transparent and decentralized. Index Terms - sustainable,
+ethical artificial intelligence tourism, explainable recommenders,
+blockchain, IoT, decentralized networks, classification of safety
+[8].
+Index
+Terms—sustainable,
+ethical
+artificial
+intelligence
+tourism,
+explainable
+recommenders,
+blockchain,
+IoT,
+decentralized networks, classification of safety.
+I. INTRODUCTION
+Digital travel systems have changed the way tourists think
+about travel expenses, and they started comparing travel
+charges and booking transportation and accommodation [9].
+They are also seeing the facilities that are provided by travel
+agencies and checking on safety and ethical considerations
+and sustainability [10]. In the digital era, people are using AI
+recommendations and suggestions about places and relying
+on AI as a guide [1]. However, strengthened anxieties about
+algorithmic failure and discriminatory recommendations per-
+sist [3]. Documents, privacy issues, and lack of consistency
+with responsible and sustainable tourism objectives (Ivanov
+and Webster 2024; Koo 2025; Pencarelli and Kavoura 2025)
+and innovations in IoT, edge computing, and decentralized
+networking [3]. These have formulated some of the best
+chances to seize real-time environmental data and context data
+and to embed them in traveler decision support pipelines [2].
+Recent literature on AI in tourism primarily focuses on the
+need for ethical governance, transparency, and personalization
+[4]. This is especially important because generative AI and
+predictive analysis are used in Schedule planning and dynamic
+pricing (Becken et al., 2025; Tuomi and Gretzel, 2025) [1], [8].
+Systematic reviews of ethical AI in hospitality highlight that
+travelers value fairness, accountability, and privacy when using
+AI systems [6]. Ethical design plays a big role in determining
+whether they trust and use these systems (Murphy et al., 2023;
+Koo, 2025) [4], [6]. However, existing commercial platforms
+rarely expose information about safety assessments based
+on the history of past incidents or real-time risk indicators;
+instead, they provide a picture of how AI models arrive at
+route and destination recommendations [1], [3].
+Ticket Karu, as stated in the respective invention docu-
+mentation, proposes an ethical AI-based tourism ecosystem
+to address these gaps [10]. The system integrates multiple
+modules into one, including an explainable ethical AI analysis
+module, a multi-source data input, an API layer, a blockchain
+verification layer, and a decentralized mesh communication
+network, to deliver color-mapped, ingrained, and context-
+aware safety flags and sustainability-informed travel recom-
+mendations at ticket booking time [10]. From the design
+itself, we can understand that Ticket Karu aims to provide
+the following: i) flag-based safety assessment of routes and
+destinations using real-time IoT and ingrained incident data
+[10]; ii) providing immutable transaction integrity and privacy
+through blockchain and maintaining reliable connectivity even
+in remote or low-infrastructure destinations [10].
+The primary contributions of the given paper are the fol-
+lowing [10]:
+• Ticket Karu will be conceptualized as a complex ethical
+artificial intelligence tourism ecosystem based on risk-
+aware decision support [10].
+• A historically based model of safety classification that
+combines long-term and real-time information to make
+green, yellow, and red flags and suggest suitable options
+[10].
+• An architecture with a mix of ethical artificial intelligence
+is defined as a decentralized IoT mesh network and
+blockchain aligned with ethical tourism [9].
+• Multi dimensional evaluation Scenario based evaluation
+metrics (transparency, accuracy, response time, sustain-
+ability, and user trust) are aligned with the existing ethics
+of artificial intelligence and sustainability tourism models
+(Koo 2025; Becken et al. 2025) [4].
+The rest of this paper is structured as follows: Section II
+
+checks the previous literature and identifies the gaps in the
+research; Part III provides the Ticket Karu system architecture
+model and methods [10]. Section IV gives us the outlook, re-
+sults, and discussion [10]; Section V provides the conclusions
+and work [10].
+II. EXISTING RESEARCH AND WORK GAP
+A. AI in Recommender Systems and Tourism
+In the tourism industry, AI-driven recommender systems
+frequently employ content-based filtering, collaborative filter-
+ing, and hybrid models to recommend the top destinations,
+attractions, and customized travel schedules based on user
+preferences and behavior (Cakar and Demir, 2024; Ivanov and
+Webster, 2024) [2], [3]. According to recent studies, consumer
+satisfaction can be significantly raised by customization [4].
+However, when revenue-driven objectives take precedence
+over ranking and recommendation criteria, it also raises the
+dangers of filter bias and naive decision-making (Becken et al.,
+2025) [1]. While conversational interfaces, dynamic schedule
+generation, and innovative content for destination promotion
+are made possible by generative artificial intelligence, it also
+presents new difficulties in terms of accuracy, hallucination
+risks, and value alignment (Tuomi and Gretzel, 2025) [8].
+According to Becken et al. (2025), structural topic modeling
+evaluations of generative AI in tourism highlight the following
+themes as key concerns for future systems: ethical governance,
+sustainable personalization, responsible innovation, and equi-
+table adoption [1].
+B. Ethical
+Artificial
+Intelligence,
+Transparency,
+and
+Roboethics in Tourism
+AI and the question of ethics in tourism and hospitality
+have gained popularity in recent years [6]. Robo ethics studies
+indicate that the acceptance of AI devices and robots by
+travelers relation to perceived usefulness, ease of use, social
+presence, and moral aspects like privacy, fairness, and trans-
+parency (Murphy et al. 2023) [6]. Experience in AI ethics
+smart tourism solutions prove that guidelines are evident. Lines
+and transparent AI operations can be used to have a significant
+effect on trust and behavior (Koo, 2025) trust and behavior
+(Koo 2025) [4].
+However, there are numerous travel sites using AI that are
+still “black boxes,” which do not provide much information
+on the processing of the data or the way recommendations
+are created and may weaken the user’s trust and discourage
+responsibility (Ivanov and Webster, 2024) [3]. It is therefore
+increasingly accepted that explainable AI has value. Sensitive
+design, and conscious ethical mechanisms of governance and
+responsible tourism AI cannot go without them (Becken et al.
+2025; Pencarelli and Kavoura 2025) [1], [7].
+C. Sustainable Tourism and AI
+The research on artificial intelligence through sustainable
+tourism includes its positive attributes as a tool and negative
+attributes as a threat in achieving the Sustainable Development
+Goals (SDGs) set in the tourism sector [7]. The positive
+attributes of artificial intelligence through sustainable tourism
+will contribute towards the better usage of resources, as well
+as distract tourists from visiting such tourist spots that have
+become crowded owing to the incorporation of aspects of
+environmental and social impact into recommendation systems
+(Becken et al., 2025; Pencarelli and Kavoura, 2025) [1],
+[7]. On the negative side, artificial intelligence, through its
+marketing strategies, may even increase issues of over tourism
+and inequality (Tuomi and Gretzel, 2025) [8]. Recent concepts
+also discuss the importance of incorporating sustainability
+scoring and risk analysis into AI tourism systems so that
+tourists can use the system to make environmentally and
+socially responsible decisions [7]. Not much has been reported
+on the use of a decision system that effectively utilizes real-
+time information regarding safety and data pertaining to the
+environment [10].
+D. Blockchain, IoT, and Decentralized Networks in Tourism
+Blockchain improves transparency, data integrity, and user
+and service provider trust [5]. It has been suggested as a
+secure, permanent database for identity management, manage-
+ment of reputation, and reservations for travel (Li and Kim,
+2024) [5]. Crowd volumes, safety concerns, and surroundings
+are being tracked by IoT devices and sensor networks [2].
+These data sources are often not connected to the interface
+that users use to make decisions (Cakar and Demir, 2024) [2].
+Decentralized mesh networks provide reliable, fault-tolerant
+communications in remote or underdeveloped regions (Li and
+Kim, 2024) [5]. This is particularly useful for safety-critical
+services and emergency communications [5].
+E. Identified Gaps and SmartTour360’s Novelty
+A number of gaps in the SmartTour360 patent have been
+clearly spelled out in state of art: (i), lack of real-time, data
+driven identities of proper route safety examination in typical
+booking systems [10]; (ii) deficiency of transparent and ethical
+AI tourism decision-making [10]; (iii) lack of incorporation
+of sustainability and responsible tourism scoring [10]; (iv)
+low application of decentralized and tourism data tamper
+proof infrastructures [10]. Comparative relationship analysis
+of patents related to patent TW201725549A (online travel
+booking), TWM531523U (blockchain-based travel platform),
+and JP2004192357A (AI travel ticket booking) indicates that
+ethical AI safety is not considered in these solutions [10]. They
+use IoT and historical incidents to score, nor do they discuss
+schedule optimization pursuing sustainability [10]. The main
+novelty of SmartTour360 is the historical incident real-time
+internet of things norms and based safety classification green-
+yellow-red prediction using AI-based contextual risk informa-
+tion during booking, safety warnings, as well as blockchain-
+guaranteed records and decentralized mesh communication
+[10]. This integrated design directs in response to the sustain-
+able, ethical, and practical loopholes identified by the latest
+AI tourism books (Koo 2025; Becken et al. 2025) [1], [4].
+
+III. METHODS
+A. The TICKET SmartTour360 has been implemented in four
+layers
+(1) Ethical AI Analysis Module - (2) Data Input and API
+Integration Layer - (3) Blockchain Verification Layer - (4) De-
+centralized Communication Network. It is a computer based,
+decentralized communications network [10]. This architecture
+offers the SmartTour360 site and assists the user to explore
+the opportunities in regards to the safety, environmental and
+ethical considerations [10].
+1) Ethical AI Analysis Module: This section is concerned
+with Ethical AI [10]. It offers machine learning eval-
+uation which is user preference based, history based,
+real-time IoT sensor and history [10]. To obtain a
+machine learning decision that can be justified by an
+AI, interpretable machine learning algorithms such as
+decision trees are used [10]. It is intended to help the
+users in the recommendations depending on their choice
+[10]. This would be a good definition that Koo (2025)
+and Becken et al. (2025) [1], [4].
+2) API Integration Layer/Data input: At this tier, it
+supports different RESTful APIs with a single interface
+[10]. It retrieves information both external and internal,
+such as weather patterns, price trend, crime statistics
+provided by government and sustainability information,
+such as hotel eco-certifications [10]. The system of
+Ethical AI then receives this data in real-time [10].
+3) Verification Layer Blockchain: Under this layer, the
+operations and booking as well as feedback related to
+safety are tracked [10]. On the same note, the privacy is
+maintained with the process of pseudonymization [10].
+The users can also use the trust signals of the tourism
+industry with regard to their safety [10].
+4) Decentralized
+Communications
+Network:
+Smart-
+Tour360 involves a mesh network that is distributed in a
+wireless sensor environment [10]. Safety information has
+no central control or regulation but is dispersed across
+the system in an even distribution [10].
+B. Historical Incident-Based Safety Classification
+The difference that SmartTour360 possesses is that it com-
+partmentalizes the safety based on the occurrences of the past
+[10].
+1) Data sources: Historical Data involves crime rates, past
+occurrence of natural disasters, political histories and
+security warning [10]. The information presented by
+the IoT devices, wearables, environmental sensors, and
+traffic sensors are real-time [10]. The environmental risk
+inputs are those that consider the weather conditions,
+health issues, calendar of events and whether the region
+is able to host the events or not [10].
+2) Incident to Risk Scores: Data on incident must be
+collected by time by zone or season [10]. Indicators help
+to keep track of real time threats to short-term problems
+[10]. In this system, there is the use of weighted model
+where the structural risks like crime are incorporated
+and situational risks like storms [10]. The development
+of the balance between short-term and long-term risks
+can be considered as one of the major issues of safe
+tourism studies [10].
+3) Purpose and indicators: This risk, R is also expected
+to fall under one of the three safety flags, which have
+specific threshold attributable to them [10].
+• Green Flag (Low Risk): there have been some
+safety accidents and a positive safety track record
+[10].
+• Yellow Flag (Moderate Risk): an average number
+of incidents or threats, and people are not prevented
+to proceed with their traveling [10].
+• Red Flag (High Risk): many incidents and/or
+threats, which represent the usage of an alternative
+path or destination [10].
+When it is a green flag or a yellow flag the state of
+affairs is positive [10].
+C. Ethical Decision Rules and Explainability
+Apart from the digital risk scores, SmartTour360 uses
+ethical decision rules that guide decisions that are “responsible,
+fair, and sustainable” [10].
+1) Ethical Rule Base: It uses rules such as those that
+ensure it does not discriminate, meaning it does not do
+harm to a particular group of people [10]. Also, there
+is the issue of ecologically sensitive overloading that
+is addressed by responsible tourism [10]. Additionally,
+SmartTour360 ensures that prices are reasonable by
+cautioning users of unusually high prices [9].
+2) Explainable AI Techniques: It uses a simple approach
+such as decision trees and rule lists; later, it provides
+explanations for the decision [10]. For instance, an ex-
+planation such as “This route is Yellow due to moderate
+historical crime incidents and mild weather risk” is
+generated [10]. This proves that issues of explanation
+help users actually trust smart tourism systems (Koo
+2025; Murphy et al. 2023) [4], [6].
+D. Blockchain-Based Security and Data Governance
+SmartTour360 blockchain infrastructure has several roles:
+Building without changes to safety considerations (Green-
+Yellow-Red), booking, and user recognition of risks [10].
+Encrypted off-site backup of transaction records, minimize im-
+provement in the probability of tampering or single-point fail-
+ures [10]. Pseudo-identification of users through anonymiza-
+tion and privacy-blocking protocols, per new directions privacy
+laws and artificial intelligence regulation proposals (Li and
+Kim 2024) [5]. The proof of the ethically trained AI results
+can be linked with blockchain records, thus turning it into a
+trusted system human. The combination of the outputs of the
+ethically trained AI and blockchain archives will convert it into
+a reliable system allows ex post audits on safety decisions and
+enables [10]. Responsibility within the providers and operators
+of the platform [10].
+
+E. Edge Computing and Decentralized Mesh Network
+To minimize latency and enhance decision-making for
+poorly connected zones, SmartTour360 makes use of edge
+computing for conducting safety analysis or performing op-
+erations at edge nodes around the source of the data [10].
+The sources include edge gateways and edge servers at the
+destination [10]. The decentralized mesh network enables
+connection to these nodes through [10]:
+• Redundant communication routes for improved reliability
+[10].
+• Safety information exchange for users and service
+providers [10].
+• Resilience with the potential for disaster conditions when
+network infrastructure is not reliable (Li and Kim 2024)
+[5].
+F. Measures of Evaluation and Action Design
+The conceptual evaluation metrics identified in the patent
+are: We choose the following as the foundation of a scenario-
+based evaluation: Transparency Accuracy (%): percentage of
+recommendations on which its users report comprehension
+and approval [10]. Yet, explaining the given explanation [10].
+Response Time (ms): time to respond to user query and
+production of safety/pricing suggestions [10]. Sustainability
+Index (%): decrease of estimated compared to the other
+recommendation environmental impact baseline, is pegged
+on the eco-score models [9]. User Trust Rating: degrees of
+subjective trust in AI as well as The Likert-scale surveys will
+measure blockchain decisions [4]. There will be a sequence of
+simulated user pathways (e.g. booking travels to) [10]. It can
+be done by destinations which have different risk and sustain-
+ability profiles are to be used in estimating these metrics and
+in comparing SmartTour360 with traditional travel platforms,
+congruent with appraisal recent AI tourism researchers study
+practices (Koo 2025; Cakar and Demir 2024) [2], [4].
+IV. RESULTS AND DISCUSSION
+A. Characterization of the System in terms of parameters
+The documentation of the SmartTour360 offers a parameter
+table classifying the abilities of systems as low, medium and
+high Ethical AI transparency, data privacy and security, levels,
+sustainability rating, safety forecasting, and connectedness
+[10]. In the entire SmartTour360 system, the system has as
+its target Completely transparent and explicative recommenda-
+tions, attained by models that can be interpreted and definite
+explanations [10]. Blockchain Fully decentralized, tamper-
+proof records to make reservations and risk assessments [10].
+True dynamic sustainability scoring, environment ranking of
+recommendation ratings [9]. Artificial intelligence-powered
+predictive safety and emergency alerts, win over the mere API-
+based checks [10]. Decentralized mesh made them constantly
+connected networks, particularly useful in distant locations
+[10]. These design objectives go in line with literature calls
+towards open AI, resilient data management and resiliency
+conscious innovation tourism (Koo 2025; Becken et al. 2025)
+[1], [4].
+B. Ethical AI Transparency and Trust
+Using plain justifications in the form of clear text and safety
+flags, SmartTour360 deals directly with the black-box criticism
+of traditional recommender systems as mentioned in the patent
+and in along with scholarly writing (Ivanov and Webster 2024)
+[3]. The explicit use the number of rules of ethics and models
+explainable is likely to grow the transparency accuracy mea-
+sure and to build greater user trust ratings, in line with results
+indicating that code of ethics and transparency further play an
+important role in the behavior of travelers (Koo 2025; Murphy
+et al. 2023) [4], [6]. In addition, SmartTour360 logs blockchain
+decisions promotes post-hoc audit and dispute management,
+which have the capability of improving accountability and
+perceived fairness between tourists and service providers (Li
+and Kim 2024) [5]. This is a combination of explainability
+in real-time and long-term responsibility is not that common
+in the existing tourism sites and is an ethical promotion of
+considerable proportion [5].
+C. Safety and Sustainability Outcomes
+The incident-based classification system of the past encour-
+ages safety awareness among tourists during booking [10].
+This also helps to fill in the gaps regarding information on
+crimes and nature [10]. If a “Red Flag” is identified, it may
+suggest routes or places of exit [10]. It impacts the risk reduc-
+tion part as stipulated for responsible innovation in tourism AI
+(Becken et al. 2025) [1]. Its approach to sustainability com-
+bines environmental data with responsible tourism practices,
+thereby creating a ranking system for recommendations under
+Ticket Karu [10]. This reflects some of the latest ideas in the
+responsible use of AI in tourism, such as how to make tourists
+aware of less crowded routes and embed the SDGs (Pencarelli
+and Kavoura 2025; Becken et al. 2025) [1], [7].
+D. Technical Strength and Decentralization
+The combination of mesh network and blockchain de-
+centralizationing is more robust in a system than normal
+centralized travel platform [10]. Mesh networks offer great
+fault resourcefulness and keep data safety exchange even in
+remote place blockchain secures the integrity and traceability,
+whereas the men ascertaining is done of security analyses and
+dealings (Li and Kim 2024) [5]. The architecture is specifi-
+cally applicable to areas where unreliable connectivity remote
+tourist attraction locations or areas of development where
+the morality and the safety of things are considered often
+most critical [5]. But trade offs such as are involved in these
+advantages the possible latency that blockchain operations
+will cause and the difficulty in dealing with the distributed
+infrastructure Edge compute [10]. The latency of putting in
+SmartTour360 is alleviated through some performance [10].
+Data optimization, but where sources are safe, analysis is done
+Choice of protocols are obligative to ensure good response
+times, especially at the time of high load [5].
+
+E. Consistency to the Contemporary AI Ethics and Gover-
+nance
+The ideas of SmartTour360 design are in harmony with
+the new AI ethics systems, which focus on human design,
+transparency, fairness, accountability and sustainability (Koo
+2025; Becken et al. 2025) [1], [4]. Greene (2004) claims
+that by establishing moral regulations into the system, ethics
+will be ensured Greene (2004) asserts that ethics can be
+instilled by incorporating moral rules into the system informed,
+responsible decision logic and the presentation of accessible,
+interpretable information to users, SmartTour360 assists in
+making decisions instead of maximizing on revenue or simply
+maximizing, tourism behavior engagement [1]. In addition, the
+system can be potentially integrated with smart sustainability
+at the city fronts, tourism offices, and sustainability globally
+initiatives, according to the proposed scope of the patent, pro-
+poses a road to larger, multi-stakeholder forms of governance
+of AI in the case of ethical tourism (Pencarelli and Kavoura
+2025) [7].
+V. CONCLUSION
+SmartTour360 is the release of the next generation AI-
+enabled tourism offering an ethical AI-based decision support
+system combining historical data on incidents, real-time IoT
+sensing, and weather and blockchain security, pricing intel-
+ligence and decentralized mesh communication [10]. History
+incident based of the system color-coded flagging mechanism
+and safety classification also provide intuitive, real time safety
+information at time of booking which otherwise act as a guide
+[10]. Environmental Responsibility, sustainability scoring and
+ethics promote responsible and environmentally friendly trav-
+eling options [9]. Focusing on transparency, fairness, and
+castability, explainable AI and blockchain logging allow re-
+solving the latter [10]. SmartTour360 reacts to reported ethical
+and governance research anxieties about AI tourism (Koo
+2025; Murphy et al. 2023; Becken et al. 2025) [1], [4], [6].
+The architecture proposed has provided a future roadmap on
+how the next round of travel platforms want to go conform to
+SDGs and contemporary AI ethics systems, however additional
+empirical justification done with practical implementations
+and user studies is still required [4]. The next step of the
+work is to create a complete prototype and in the field to
+perform experimental work with the travelers and service users
+combining state of the art environmental impact prediction,
+and building out the system with more wide-ranging smart
+city and mobility applications, as predicted in the roadmap
+of the patent [10]. These actions will play an important role
+in measuring the real world of SmartTour360 implication on
+the safety of travelers, sustainability, and confidence in AI-
+mediated tourism [7].
+REFERENCES
+[1] S. Becken, A. Tuomi, U. Gretzel, and S. Dolnicar, “Generative AI
+and Tourism Futures: Responsible Innovation, Ethical Governance, and
+Sustainable Personalisation,” Tourism Management, vol. 98, p. 104876,
+2025.
+[2] K. Cakar and M. Demir, “AI-Enabled Smart Tourism Systems: In-
+tegrating Recommender Algorithms with IoT for Enhanced Tourist
+Experiences,” Journal of Electrical Systems, vol. 20, no. 9s, pp. 728–
+735, 2024.
+[3] S. Ivanov and C. Webster, “AI-Driven Tourist Destination Recommen-
+dation Systems: Opportunities and Ethical Challenges,” in Advances in
+Digital Tourism, A. Stangl and J. Pesonen, Eds. Springer, 2024.
+[4] I. Koo, “Assessing the Interplay of Trust Dynamics, Personalization, and
+AI Ethics in Smart Tourism Solutions,” Journal of Tourism Futures, vol.
+11, no. 2, pp. 145–168, 2025.
+[5] Y. Li and H. Kim, “Blockchain-Enabled Data Governance for Smart
+Tourism: Architectures, Challenges, and Opportunities,” International
+Journal of Information Management, vol. 79, p. 102021, 2024.
+[6] J. Murphy, C. Hofacker, and U. Gretzel, “Roboethics of Tourism
+and Hospitality Industry: A Systematic Review,” Tourism Management
+Perspectives, vol. 47, p. 101086, 2023.
+[7] T. Pencarelli and A. Kavoura, “AI and Sustainable Tourism: Assessing
+Risks and Opportunities for the SDGs,” Journal of Sustainable Tourism,
+vol. 33, no. 4, pp. 512–535, 2025.
+[8] A. Tuomi and U. Gretzel, “Responsible Adoption of Generative AI
+in Tourism: Equity, Trust, and Governance,” SSRN Electronic Journal,
+2025.
+[9] “AI for Sustainable and Responsible Tourism: Insights from AI Gover-
+nance and Ethics,” LearnTourism Blog, Nov. 2025.
+[10] “TicketKaru: Ethical AI-Based Smart Tourism Ecosystem Safe and
+Sustainable Tourism for Recommending Ethical AI Decision Systems,”
+Invention Disclosure Document, 2026.

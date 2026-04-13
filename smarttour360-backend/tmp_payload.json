@@ -1,0 +1,6 @@
+{
+  "origin_lat": 28.61,
+  "origin_lon": 77.20,
+  "candidates": ["IN-DEL-01", "IN-JAI-02", "IN-GOA-04"],
+  "preferences": {"prioritize_eco": true}
+}

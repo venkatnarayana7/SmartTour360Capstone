@@ -1,0 +1,17 @@
+{
+  "location_id": "UN-DUB-56",
+  "flag": "RED",
+  "risk_score": 0.7467,
+  "explanation": "Travel not recommended \u2014 critical weather/event conditions risk: weather severity index at 100.0% (score: 100.0%, source: Open-Meteo real-time weather API (WMO weathercode)). Suggested alternative: a safer destination with lower structural risk score.",
+  "components": {
+    "structural": 0.85,
+    "situational": 1.0,
+    "environmental": 0.0708
+  },
+  "alternatives": [
+    "Consider a safer alternative route or destination."
+  ],
+  "blockchain_ref": "0xee6b6c39d80f19299f2269d612087374b454a22a23afd5a1cba4d88a1fefcd4a",
+  "timestamp": 1773186828.5993993,
+  "response_ms": 0.3
+}

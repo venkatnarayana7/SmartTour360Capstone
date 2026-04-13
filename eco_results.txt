@@ -1,0 +1,9 @@
+Running Test 1: 3x Surge + High AQI + High UV (CRITICAL)...
+Risk: 0.7691, Tier: CRITICAL, Msg: Warning: Imminent over-tourism critical spike combined with environmental stress. Ecological degradation highly likely.
+PASS
+
+Running Test 2: Normal Load (SAFE)...
+Risk: 0.0609, Tier: SAFE, Msg: Ecological impact forecast is stable.
+PASS
+
+ALL TESTS PASSED!

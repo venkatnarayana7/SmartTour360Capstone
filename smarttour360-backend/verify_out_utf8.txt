@@ -1,0 +1,449 @@
+﻿
+--- Verifying Safety Evaluations ---
+python : Traceback 
+(most recent call last):
+At line:1 char:22
++ ... ONPATH="."; 
+python 
+scripts/verify_db.py > 
+verify_out.txt 2>&1; 
+cat ve ...
++                 ~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo      
+        : NotSpecified  
+  : (Traceback (most    
+ recent call last)::    
+String) [], RemoteE    
+xception
+    + FullyQualifiedErr 
+   orId : NativeComman  
+  dError
+ 
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1967, in 
+_exec_single_context
+    
+self.dialect.do_execute(
+    
+~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, 
+str_statement, 
+effective_parameters, 
+context
+        ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\default.py", 
+line 952, in do_execute
+    cursor.execute(state
+ment, parameters)
+    ~~~~~~~~~~~~~~^^^^^^
+^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 182, in 
+execute
+    self._adapt_connecti
+on._handle_exception(err
+or)
+    ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~^^^^
+^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 342, in 
+_handle_exception
+    raise error
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 164, in 
+execute
+    self.await_(_cursor.
+execute(operation, 
+parameters))
+    ~~~~~~~~~~~^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\util\_concurrency_py3k
+.py", line 132, in 
+await_only
+    return current.paren
+t.switch(awaitable)  # 
+type: ignore[no-any-retu
+rn,attr-defined] # 
+noqa: E501
+           ~~~~~~~~~~~~~
+~~~~~~~~^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\util\_concurrency_py3k
+.py", line 196, in 
+greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\cursor.py", line 40, 
+in execute
+    await self._execute(
+self._cursor.execute, 
+sql, parameters)
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\cursor.py", line 32, 
+in _execute
+    return await 
+self._conn._execute(fn, 
+*args, **kwargs)
+           ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\core.py", line 160, in 
+_execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\core.py", line 63, in _
+connection_worker_thread
+    result = function()
+sqlite3.OperationalError
+: no such column: safety
+_evaluations.ml_risk_sco
+re
+
+The above exception was 
+the direct cause of the 
+following exception:
+
+Traceback (most recent 
+call last):
+  File "C:\Users\Intel\D
+ownloads\backendsmart\sm
+arttour360-backend\scrip
+ts\verify_db.py", line 
+28, in <module>
+    asyncio.run(verify_p
+ersistence())
+    ~~~~~~~~~~~^^^^^^^^^
+^^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\asyncio\runners.py", 
+line 195, in run
+    return 
+runner.run(main)
+           
+~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib
+\asyncio\runners.py", 
+line 118, in run
+    return self._loop.ru
+n_until_complete(task)
+           ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib
+\asyncio\base_events.py"
+, line 725, in 
+run_until_complete
+    return 
+future.result()
+           
+~~~~~~~~~~~~~^^
+  File "C:\Users\Intel\D
+ownloads\backendsmart\sm
+arttour360-backend\scrip
+ts\verify_db.py", line 
+13, in 
+verify_persistence
+    result = await 
+db.execute(stmt)
+             
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\ext\asyncio\session.py
+", line 449, in execute
+    result = await 
+greenlet_spawn(
+             
+^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\util\_concurrency_py3k
+.py", line 201, in 
+greenlet_spawn
+    result = context.thr
+ow(*sys.exc_info())
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\orm\session.py", line 
+2351, in execute
+    return 
+self._execute_internal(
+           
+~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        
+_add_event=_add_event,
+        
+^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\orm\session.py", line 
+2249, in 
+_execute_internal
+    result: Result[Any] 
+= compile_state_cls.orm_
+execute_statement(
+                        
+  ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\orm\context.py", line 
+306, in 
+orm_execute_statement
+    result = 
+conn.execute(
+        statement, 
+params or {}, execution_
+options=execution_option
+s
+    )
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1419, in execute
+    return meth(
+        self,
+        
+distilled_parameters,
+        
+execution_options or 
+NO_OPTIONS,
+    )
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\sql\elements.py", 
+line 527, in 
+_execute_on_connection
+    return connection._e
+xecute_clauseelement(
+           ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~^
+        self, 
+distilled_params, 
+execution_options
+        ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1641, in 
+_execute_clauseelement
+    ret = 
+self._execute_context(
+        dialect,
+    ...<8 lines>...
+        
+cache_hit=cache_hit,
+    )
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1846, in 
+_execute_context
+    return self._exec_si
+ngle_context(
+           ~~~~~~~~~~~~~
+~~~~~~~~~~~~^
+        dialect, 
+context, statement, 
+parameters
+        ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1986, in 
+_exec_single_context
+    self._handle_dbapi_e
+xception(
+    ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~^
+        e, 
+str_statement, 
+effective_parameters, 
+cursor, context
+        ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+2363, in 
+_handle_dbapi_exception
+    raise sqlalchemy_exc
+eption.with_traceback(ex
+c_info[2]) from e
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\base.py", line 
+1967, in 
+_exec_single_context
+    
+self.dialect.do_execute(
+    
+~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, 
+str_statement, 
+effective_parameters, 
+context
+        ^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\engine\default.py", 
+line 952, in do_execute
+    cursor.execute(state
+ment, parameters)
+    ~~~~~~~~~~~~~~^^^^^^
+^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 182, in 
+execute
+    self._adapt_connecti
+on._handle_exception(err
+or)
+    ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~^^^^
+^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 342, in 
+_handle_exception
+    raise error
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\dialects\sqlite\aiosql
+ite.py", line 164, in 
+execute
+    self.await_(_cursor.
+execute(operation, 
+parameters))
+    ~~~~~~~~~~~^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\util\_concurrency_py3k
+.py", line 132, in 
+await_only
+    return current.paren
+t.switch(awaitable)  # 
+type: ignore[no-any-retu
+rn,attr-defined] # 
+noqa: E501
+           ~~~~~~~~~~~~~
+~~~~~~~~^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\sqlalchem
+y\util\_concurrency_py3k
+.py", line 196, in 
+greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\cursor.py", line 40, 
+in execute
+    await self._execute(
+self._cursor.execute, 
+sql, parameters)
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\cursor.py", line 32, 
+in _execute
+    return await 
+self._conn._execute(fn, 
+*args, **kwargs)
+           ^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\core.py", line 160, in 
+_execute
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Python313\Lib
+\site-packages\aiosqlite
+\core.py", line 63, in _
+connection_worker_thread
+    result = function()
+sqlalchemy.exc.Operation
+alError: (sqlite3.Operat
+ionalError) no such 
+column: safety_evaluatio
+ns.ml_risk_score
+[SQL: SELECT 
+safety_evaluations.id, s
+afety_evaluations.locati
+on_id, safety_evaluation
+s.flag, safety_evaluatio
+ns.risk_score, safety_ev
+aluations.ml_risk_score,
+ safety_evaluations.comp
+onents, safety_evaluatio
+ns.explanation, safety_e
+valuations.blockchain_ha
+sh, safety_evaluations.e
+valuated_at 
+FROM safety_evaluations
+ LIMIT ? OFFSET ?]
+[parameters: (5, 0)]
+(Background on this 
+error at: https://sqlalc
+he.me/e/20/e3q8)

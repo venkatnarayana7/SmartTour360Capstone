@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTour360 — Live Test Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+    :root {
+      --bg: #0a0f1a;
+      --panel: #111827;
+      --border: #1e2d45;
+      --accent: #00d4ff;
+      --green: #00ff88;
+      --yellow: #ffcc00;
+      --red: #ff3860;
+      --muted: #4a6080;
+      --text: #c8d8f0;
+      --heading: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 28px 40px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 12px var(--accent);
+      }
+
+      50% {
+        box-shadow: 0 0 24px var(--accent), 0 0 40px var(--accent);
+      }
+    }
+
+    header h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--heading);
+      letter-spacing: 0.05em;
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    .status-pill {
+      margin-left: auto;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .status-pill.online {
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+    }
+
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 0;
+      height: calc(100vh - 73px);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 24px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 12px 8px 6px;
+    }
+
+    .test-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .test-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 212, 255, 0.04);
+    }
+
+    .test-btn.active {
+      border-color: var(--accent);
+      background: rgba(0, 212, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .test-btn .icon {
+      font-size: 1.1rem;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .test-btn .meta {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 32px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--heading);
+    }
+
+    .endpoint-badge {
+      padding: 3px 10px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 4px;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .content-area {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .input-pane,
+    .output-pane {
+      padding: 24px 28px;
+      overflow-y: auto;
+    }
+
+    .input-pane {
+      border-right: 1px solid var(--border);
+    }
+
+    .pane-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .preset {
+      padding: 5px 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .run-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .run-btn:hover {
+      background: #33ddff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .run-btn:active {
+      transform: translateY(0);
+    }
+
+    .run-btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Flag display */
+    .flag-display {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .flag-display.GREEN {
+      background: rgba(0, 255, 136, 0.06);
+      border-color: rgba(0, 255, 136, 0.3);
+    }
+
+    .flag-display.YELLOW {
+      background: rgba(255, 204, 0, 0.06);
+      border-color: rgba(255, 204, 0, 0.3);
+    }
+
+    .flag-display.RED {
+      background: rgba(255, 56, 96, 0.06);
+      border-color: rgba(255, 56, 96, 0.3);
+    }
+
+    .flag-icon {
+      font-size: 2.2rem;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .flag-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+    }
+
+    .flag-display.GREEN .flag-label {
+      color: var(--green);
+    }
+
+    .flag-display.YELLOW .flag-label {
+      color: var(--yellow);
+    }
+
+    .flag-display.RED .flag-label {
+      color: var(--red);
+    }
+
+    .flag-explanation {
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .score-bar-wrap {
+      margin-bottom: 18px;
+    }
+
+    .score-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .score-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    .json-block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.72rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .json-block .key {
+      color: #7eb8f7;
+    }
+
+    .json-block .string {
+      color: #a8ff78;
+    }
+
+    .json-block .number {
+      color: #ffcc66;
+    }
+
+    .json-block .bool {
+      color: #ff7eb3;
+    }
+
+    .chain-ref {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(0, 212, 255, 0.04);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .chain-ref span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .loading-bar {
+      height: 2px;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+      margin-bottom: 20px;
+      border-radius: 1px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-card .val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--heading);
+    }
+
+    .metric-card .lbl {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hidden-cost-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: rgba(255, 56, 96, 0.05);
+      border: 1px solid rgba(255, 56, 96, 0.2);
+      font-size: 0.75rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .hidden-cost-item .sev {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .hidden-cost-item .sev.HIGH {
+      background: rgba(255, 56, 96, 0.2);
+      color: var(--red);
+    }
+
+    .hidden-cost-item .sev.MEDIUM {
+      background: rgba(255, 204, 0, 0.15);
+      color: var(--yellow);
+    }
+
+    .rank-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .rank-card .rank-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .rank-card .loc {
+      font-size: 0.85rem;
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .rank-card .rats {
+      font-size: 0.72rem;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      gap: 10px;
+    }
+
+    .empty-state .icon {
+      font-size: 2rem;
+    }
+
+    .ms-badge {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(0, 255, 136, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+    }
+
+    .ms-badge.slow {
+      background: rgba(255, 56, 96, 0.1);
+      color: var(--red);
+      border-color: rgba(255, 56, 96, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-dot"></div>
+    <h1>Smart<span>Tour</span>360 — Live Test Dashboard</h1>
+    <div class="status-pill" id="statusPill" onclick="checkHealth()">CHECKING...</div>
+  </header>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-label">Safety Module</div>
+      <button class="test-btn active" onclick="switchTest('safety')" id="btn-safety">
+        <span class="icon">🛡</span>
+        <span>
+          Safety Evaluation
+          <span class="meta">POST /safety/evaluate</span>
+        </span>
+      </button>
+      <button class="test-btn" onclick="switchTest('verify')" id="btn-verify">
+        <span class="icon">⛓</span>
+        <span>
+          Blockchain Verify
+          <span class="meta">GET /safety/verify/{id}</span>
+        </span>
+      </button>
+
+      <div class="sidebar-label">Pricing Module</div>
+      <button class="test-btn" onclick="switchTest('pricing')" id="btn-pricing">
+        <span class="icon">💰</span>
+        <span>
+          Pricing + Hidden Costs
+          <span class="meta">POST /pricing/analyze</span>
+        </span>
+      </button>
+
+      <div class="sidebar-label">Tourism Module</div>
+      <button class="test-btn" onclick="switchTest('recommend')" id="btn-recommend">
+        <span class="icon">🌿</span>
+        <span>
+          Recommendations
+          <span class="meta">POST /recommendations/rank</span>
+        </span>
+      </button>
+
+      <div class="sidebar-label">Booking</div>
+      <button class="test-btn" onclick="switchTest('ack')" id="btn-ack">
+        <span class="icon">✍</span>
+        <span>
+          User Acknowledgement
+          <span class="meta">POST /booking/acknowledge</span>
+        </span>
+      </button>
+
+      <div class="sidebar-label">System</div>
+      <button class="test-btn" onclick="switchTest('health')" id="btn-health">
+        <span class="icon">💚</span>
+        <span>
+          Health Check
+          <span class="meta">GET /health</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="main">
+      <div class="panel-header">
+        <h2 id="panelTitle">Safety Evaluation</h2>
+        <div class="endpoint-badge" id="panelEndpoint">POST /api/v1/safety/evaluate</div>
+        <div id="responseTimeBadge" style="margin-left: auto;"></div>
+      </div>
+
+      <div class="content-area">
+        <div class="input-pane">
+          <div class="pane-label">Request</div>
+          <div id="inputForm"></div>
+        </div>
+        <div class="output-pane">
+          <div class="pane-label">Response</div>
+          <div class="loading-bar" id="loadingBar"></div>
+          <div id="outputArea">
+            <div class="empty-state">
+              <span class="icon">◎</span>
+              <span>Run a request to see results</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE = "http://localhost:8000/api/v1";
+
+    // ── State ────────────────────────────────────────────────────────────
+    let currentTest = "safety";
+
+    // ── Health Check ─────────────────────────────────────────────────────
+    async function checkHealth() {
+      const pill = document.getElementById("statusPill");
+      pill.textContent = "CHECKING...";
+      pill.className = "status-pill";
+      try {
+        const r = await fetch(`${BASE}/health`);
+        const d = await r.json();
+        if (d.status === "healthy") {
+          pill.textContent = "● ONLINE";
+          pill.className = "status-pill online";
+        } else {
+          pill.textContent = "⚠ DEGRADED";
+          pill.className = "status-pill";
+          pill.style.color = "#ffcc00";
+        }
+      } catch {
+        pill.textContent = "✕ OFFLINE";
+        pill.className = "status-pill";
+        pill.style.color = "#ff3860";
+      }
+    }
+
+    // ── Test Switcher ─────────────────────────────────────────────────────
+    const panels = {
+      safety: {
+        title: "Safety Evaluation",
+        endpoint: "POST /api/v1/safety/evaluate",
+        form: () => `
+      <div class="pane-label" style="margin-bottom:10px">Quick Presets</div>
+      <div class="preset-row">
+        <button class="preset" onclick="setCoords(35.6762,139.6503,'JP-TYO-01')">🇯🇵 Tokyo</button>
+        <button class="preset" onclick="setCoords(31.5497,74.3436,'PK-LAH-42')">🇵🇰 Lahore</button>
+        <button class="preset" onclick="setCoords(13.7563,100.5018,'TH-BKK-07')">🇹🇭 Bangkok</button>
+        <button class="preset" onclick="setCoords(36.2021,37.1343,'SY-ALP-99')">⚠ Aleppo</button>
+        <button class="preset" onclick="setCoords(28.6139,77.2090,'IN-DEL-01')">🇮🇳 Delhi</button>
+      </div>
+      <div class="field-group" style="background: rgba(0, 212, 255, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); margin-bottom: 20px;">
+        <label style="color: var(--accent);">Search Any City (Auto-fills inputs)</label>
+        <div style="display:flex; gap:8px">
+          <input id="f_search" placeholder="e.g. Paris, France" style="background: var(--bg)" />
+          <button class="run-btn" style="margin-top:0; padding:10px 16px; width:auto; font-size: 0.75rem;" onclick="geocodeLocation('f_search', 'f_lat', 'f_lon', 'f_locid', event)">Find</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Location ID</label>
+        <input id="f_locid" value="PK-LAH-42" />
+      </div>
+      <div class="field-group">
+        <label>Latitude</label>
+        <input id="f_lat" type="number" step="0.0001" value="31.5497" />
+      </div>
+      <div class="field-group">
+        <label>Longitude</label>
+        <input id="f_lon" type="number" step="0.0001" value="74.3436" />
+      </div>
+      <button class="run-btn" onclick="runSafety()">RUN SAFETY EVALUATION →</button>
+    `
+      },
+      verify: {
+        title: "Blockchain Verification",
+        endpoint: "GET /api/v1/safety/verify/{id}",
+        form: () => `
+      <div class="field-group">
+        <label>Location ID to verify</label>
+        <input id="f_verify_id" value="PK-LAH-42" />
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:16px;line-height:1.5">
+        This checks that the safety evaluation stored on the blockchain matches the local database record. A "verified: true" result means no tampering occurred.
+      </p>
+      <button class="run-btn" onclick="runVerify()">VERIFY ON BLOCKCHAIN →</button>
+    `
+      },
+      pricing: {
+        title: "Pricing + Hidden Cost Detection",
+        endpoint: "POST /api/v1/pricing/analyze",
+        form: () => `
+      <div class="preset-row">
+        <button class="preset" onclick="setCoords2(13.7563,100.5018,'TH-BKK-07')">🇹🇭 Bangkok</button>
+        <button class="preset" onclick="setCoords2(41.9028,12.4964,'IT-ROM-01')">🇮🇹 Rome</button>
+        <button class="preset" onclick="setCoords2(25.2048,55.2708,'AE-DXB-01')">🇦🇪 Dubai</button>
+        <button class="preset" onclick="setCoords2(1.3521,103.8198,'SG-SIN-01')">🇸🇬 Singapore</button>
+      </div>
+      <div class="field-group" style="background: rgba(0, 212, 255, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); margin-bottom: 20px;">
+        <label style="color: var(--accent);">Search Any City (Auto-fills inputs)</label>
+        <div style="display:flex; gap:8px">
+          <input id="f_p_search" placeholder="e.g. Paris, France" style="background: var(--bg)" />
+          <button class="run-btn" style="margin-top:0; padding:10px 16px; width:auto; font-size: 0.75rem;" onclick="geocodeLocation('f_p_search', 'f_p_lat', 'f_p_lon', 'f_p_locid', event)">Find</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Location ID</label>
+        <input id="f_p_locid" value="TH-BKK-07" />
+      </div>
+      <div class="field-group">
+        <label>Latitude</label>
+        <input id="f_p_lat" type="number" step="0.0001" value="13.7563" />
+      </div>
+      <div class="field-group">
+        <label>Longitude</label>
+        <input id="f_p_lon" type="number" step="0.0001" value="100.5018" />
+      </div>
+      <button class="run-btn" onclick="runPricing()">ANALYZE PRICING →</button>
+    `
+      },
+      recommend: {
+        title: "Responsible Tourism Recommendations",
+        endpoint: "POST /api/v1/recommendations/rank",
+        form: () => `
+      <div class="field-group" style="background: rgba(0, 212, 255, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2); margin-bottom: 20px;">
+        <label style="color: var(--accent);">Search Origin City (Auto-fills origin coordinates)</label>
+        <div style="display:flex; gap:8px">
+          <input id="f_r_search" placeholder="e.g. London" style="background: var(--bg)" />
+          <button class="run-btn" style="margin-top:0; padding:10px 16px; width:auto; font-size: 0.75rem;" onclick="geocodeLocation('f_r_search', 'f_r_olat', 'f_r_olon', null, event)">Find</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Origin Latitude</label>
+        <input id="f_r_olat" type="number" value="28.6139" />
+      </div>
+      <div class="field-group">
+        <label>Origin Longitude</label>
+        <input id="f_r_olon" type="number" value="77.2090" />
+      </div>
+      <div class="field-group">
+        <label>Candidate Locations (comma separated)</label>
+        <input id="f_r_cands" value="IN-DEL-01, IN-JAI-02, IN-GOA-04" />
+      </div>
+      <div class="field-group">
+        <label>Preference</label>
+        <select id="f_r_pref">
+          <option value="eco">Prioritize Eco-Friendly</option>
+          <option value="safety">Prioritize Safety</option>
+          <option value="price">Prioritize Price</option>
+        </select>
+      </div>
+      <button class="run-btn" onclick="runRecommend()">RANK DESTINATIONS →</button>
+    `
+      },
+      ack: {
+        title: "User Acknowledgement",
+        endpoint: "POST /api/v1/booking/acknowledge",
+        form: () => `
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:16px;line-height:1.5">
+        Simulates a user confirming they have seen the safety flag before completing a booking. This is written to the blockchain for audit purposes.
+      </p>
+      <div class="field-group">
+        <label>Booking ID</label>
+        <input id="f_a_bid" value="BK-TEST-${Date.now().toString().slice(-6)}" />
+      </div>
+      <div class="field-group">
+        <label>Location ID</label>
+        <input id="f_a_loc" value="PK-LAH-42" />
+      </div>
+      <div class="field-group">
+        <label>Flag Shown to User</label>
+        <select id="f_a_flag">
+          <option value="GREEN">GREEN</option>
+          <option value="YELLOW" selected>YELLOW</option>
+          <option value="RED">RED</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>User Acknowledged Risk?</label>
+        <select id="f_a_ack">
+          <option value="true">Yes — User confirmed</option>
+          <option value="false">No — User declined</option>
+        </select>
+      </div>
+      <button class="run-btn" onclick="runAck()">WRITE TO BLOCKCHAIN →</button>
+    `
+      },
+      health: {
+        title: "Health Check",
+        endpoint: "GET /api/v1/health",
+        form: () => `
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:20px;line-height:1.5">
+        Checks all 5 backend services: API, PostgreSQL, InfluxDB, Kafka, and Blockchain node. All must report "healthy" for the system to be production-ready.
+      </p>
+      <button class="run-btn" onclick="runHealth()">CHECK ALL SERVICES →</button>
+    `
+      }
+    };
+
+    function switchTest(name) {
+      currentTest = name;
+      document.querySelectorAll(".test-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`btn-${name}`).classList.add("active");
+      document.getElementById("panelTitle").textContent = panels[name].title;
+      document.getElementById("panelEndpoint").textContent = panels[name].endpoint;
+      document.getElementById("inputForm").innerHTML = panels[name].form();
+      document.getElementById("outputArea").innerHTML = `
+    <div class="empty-state"><span class="icon">◎</span><span>Run a request to see results</span></div>`;
+      document.getElementById("responseTimeBadge").innerHTML = "";
+    }
+
+    // ── Preset helpers ────────────────────────────────────────────────────
+    function setCoords(lat, lon, id) {
+      document.getElementById("f_locid").value = id;
+      document.getElementById("f_lat").value = lat;
+      document.getElementById("f_lon").value = lon;
+    }
+    function setCoords2(lat, lon, id) {
+      document.getElementById("f_p_locid").value = id;
+      document.getElementById("f_p_lat").value = lat;
+      document.getElementById("f_p_lon").value = lon;
+    }
+
+    // ── Loading bar ───────────────────────────────────────────────────────
+    function startLoading() {
+      const bar = document.getElementById("loadingBar");
+      bar.style.width = "0%";
+      setTimeout(() => bar.style.width = "60%", 50);
+    }
+    function stopLoading(ms) {
+      const bar = document.getElementById("loadingBar");
+      bar.style.width = "100%";
+      setTimeout(() => bar.style.width = "0%", 400);
+      const badge = document.getElementById("responseTimeBadge");
+      const slow = ms > 500;
+      badge.innerHTML = `<span class="ms-badge${slow ? ' slow' : ''}">${ms}ms${slow ? ' ⚠' : ' ✓'}</span>`;
+    }
+
+    // ── Safety run ────────────────────────────────────────────────────────
+    async function runSafety() {
+      startLoading();
+      const payload = {
+        location_id: document.getElementById("f_locid").value,
+        latitude: parseFloat(document.getElementById("f_lat").value),
+        longitude: parseFloat(document.getElementById("f_lon").value),
+      };
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/safety/evaluate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const ms = Date.now() - t0;
+        stopLoading(ms);
+        const d = await r.json();
+        renderSafetyResult(d, ms);
+      } catch (e) {
+        stopLoading(Date.now() - t0);
+        renderError(e.message);
+      }
+    }
+
+    function renderSafetyResult(d, ms) {
+      const flagColor = { GREEN: "var(--green)", YELLOW: "var(--yellow)", RED: "var(--red)" }[d.flag] || "white";
+      const flagEmoji = { GREEN: "🟢", YELLOW: "🟡", RED: "🔴" }[d.flag] || "⚪";
+
+      const comps = d.components || {};
+      const html = `
+    <div class="flag-display ${d.flag}">
+      <div class="flag-icon">${flagEmoji}</div>
+      <div>
+        <div class="flag-label">${d.flag}</div>
+        <div class="flag-explanation">${d.explanation || "No explanation available."}</div>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="val" style="color:${flagColor}">${(d.risk_score * 100).toFixed(1)}%</div>
+        <div class="lbl">Risk Score</div>
+      </div>
+      <div class="metric-card">
+        <div class="val" style="color:${ms < 500 ? 'var(--green)' : 'var(--red)'}">${ms}ms</div>
+        <div class="lbl">Response Time</div>
+      </div>
+    </div>
+
+    ${["structural", "situational", "environmental"].map(k => {
+        const v = comps[k] || 0;
+        const col = v < 0.35 ? "var(--green)" : v < 0.70 ? "var(--yellow)" : "var(--red)";
+        const labelMap = {
+            "structural": "Structural (Crime)",
+            "situational": "Situational (Weather & Events)",
+            "environmental": "Environmental (Air & UV)"
+        };
+        return `
+        <div class="score-bar-wrap">
+          <div class="score-bar-label"><span>${labelMap[k] || k}</span><span style="color:${col}">${(v * 100).toFixed(1)}%</span></div>
+          <div class="score-bar"><div class="score-bar-fill" style="width:${v * 100}%;background:${col}"></div></div>
+        </div>`;
+      }).join("")}
+
+    ${d.blockchain_ref ? `
+      <div class="chain-ref">
+        <span>⛓</span>
+        <span>Blockchain: ${d.blockchain_ref}</span>
+      </div>
+    ` : ""}
+
+    ${d.flag === "RED" && d.alternatives?.length ? `
+      <div style="padding:12px;background:rgba(255,56,96,0.05);border:1px solid rgba(255,56,96,0.3);border-radius:8px;font-size:0.75rem">
+        <strong style="color:var(--red)">⚠ RED FLAG — Suggested Alternatives:</strong>
+        ${d.alternatives.map(a => `<div style="margin-top:6px;color:var(--text)">→ ${a}</div>`).join("")}
+      </div>
+    ` : ""}
+  `;
+      document.getElementById("outputArea").innerHTML = html;
+    }
+
+    // ── Blockchain Verify ─────────────────────────────────────────────────
+    async function runVerify() {
+      startLoading();
+      const id = document.getElementById("f_verify_id").value;
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/safety/verify/${encodeURIComponent(id)}`);
+        const ms = Date.now() - t0;
+        stopLoading(ms);
+        const d = await r.json();
+        const ok = d.verified && !d.tamper_detected;
+        document.getElementById("outputArea").innerHTML = `
+      <div class="flag-display ${ok ? "GREEN" : "RED"}" style="margin-bottom:16px">
+        <div class="flag-icon">${ok ? "✅" : "🚨"}</div>
+        <div>
+          <div class="flag-label" style="font-size:1rem">${ok ? "INTEGRITY VERIFIED" : "TAMPER DETECTED"}</div>
+          <div class="flag-explanation">${ok
+            ? "On-chain hash matches local record — data has not been modified."
+            : "Hash mismatch detected — record may have been tampered with."}</div>
+        </div>
+      </div>
+      <div class="json-block">${syntaxHighlight(d)}</div>`;
+      } catch (e) { stopLoading(Date.now() - t0); renderError(e.message); }
+    }
+
+    // ── Pricing ───────────────────────────────────────────────────────────
+    async function runPricing() {
+      startLoading();
+      const payload = {
+        location_id: document.getElementById("f_p_locid").value,
+        latitude: parseFloat(document.getElementById("f_p_lat").value),
+        longitude: parseFloat(document.getElementById("f_p_lon").value),
+      };
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/pricing/analyze`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        const ms = Date.now() - t0; stopLoading(ms);
+        const d = await r.json();
+        const fairness = d.price_fairness_score || 0;
+        const fairColor = fairness >= 0.8 ? "var(--green)" : fairness >= 0.5 ? "var(--yellow)" : "var(--red)";
+
+        let html = `
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="val" style="color:${fairColor}">${(fairness * 100).toFixed(0)}%</div>
+          <div class="lbl">Price Fairness</div>
+        </div>
+        <div class="metric-card">
+          <div class="val">$${d.predicted_price_low || "--"} - $${d.predicted_price_high || "--"}</div>
+          <div class="lbl">Predicted Price Range</div>
+        </div>
+        <div class="metric-card">
+          <div class="val" style="color:${d.weather_risk_level === "LOW" ? "var(--green)" : d.weather_risk_level === "MODERATE" ? "var(--yellow)" : "var(--red)"}">${d.weather_risk_level || "--"}</div>
+          <div class="lbl">Weather Risk</div>
+        </div>
+        <div class="metric-card">
+          <div class="val" style="color:${d.price_trend === "FALLING" ? "var(--green)" : d.price_trend === "RISING" ? "var(--red)" : "var(--text)"}">${d.price_trend || "--"}</div>
+          <div class="lbl">Price Trend</div>
+        </div>
+      </div>`;
+
+        const hc = d.hidden_costs || [];
+        if (hc.length > 0) {
+          html += `<div class="pane-label" style="margin-bottom:8px">⚠ ${hc.length} Hidden Cost(s) Detected</div>`;
+          hc.forEach(h => {
+            html += `<div class="hidden-cost-item">
+          <span>${h.type} — $${h.amount} (${h.pct_base}% of base)</span>
+          <span class="sev ${h.severity}">${h.severity}</span>
+        </div>`;
+          });
+        } else {
+          html += `<div style="padding:12px;background:rgba(0,255,136,0.05);border:1px solid rgba(0,255,136,0.2);border-radius:8px;font-size:0.78rem;color:var(--green)">✅ No hidden costs detected</div>`;
+        }
+
+        if (d.recommendation) {
+          html += `<div style="margin-top:14px;padding:12px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:0.78rem;color:var(--text);line-height:1.5"><strong style="color:var(--accent)">AI Recommendation:</strong> ${d.recommendation}</div>`;
+        }
+        document.getElementById("outputArea").innerHTML = html;
+      } catch (e) { stopLoading(Date.now() - t0); renderError(e.message); }
+    }
+
+    // ── Recommend ─────────────────────────────────────────────────────────
+    async function runRecommend() {
+      startLoading();
+      const cands = document.getElementById("f_r_cands").value.split(",").map(s => s.trim());
+      const pref = document.getElementById("f_r_pref").value;
+      const payload = {
+        origin_lat: parseFloat(document.getElementById("f_r_olat").value),
+        origin_lon: parseFloat(document.getElementById("f_r_olon").value),
+        candidates: cands,
+        preferences: { prioritize_eco: pref === "eco", prioritize_safety: pref === "safety" }
+      };
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/recommendations/rank`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        const ms = Date.now() - t0; stopLoading(ms);
+        const d = await r.json();
+        const recs = d.ranked_recommendations || [];
+
+        let html = d.sustainability_index_pct !== undefined ? `
+      <div class="metric-card" style="margin-bottom:16px">
+        <div class="val" style="color:${d.sustainability_index_pct > 0 ? 'var(--green)' : 'var(--red)'}">${d.sustainability_index_pct}%</div>
+        <div class="lbl">Sustainability Index (vs. baseline)</div>
+      </div>` : "";
+
+        recs.forEach((rec, i) => {
+          const flagEmoji = { GREEN: "🟢", YELLOW: "🟡", RED: "🔴" }[rec.safety_flag] || "⚪";
+          html += `<div class="rank-card">
+        <div class="rank-num">#${rec.rank} — Score ${rec.overall_score}</div>
+        <div class="loc">${flagEmoji} ${rec.location_id}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <span style="font-size:0.68rem;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--muted)">Ethics: ${rec.ethical_score}</span>
+          <span style="font-size:0.68rem;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--muted)">Eco: ${rec.sustainability?.eco_score}</span>
+          <span style="font-size:0.68rem;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--muted)">Fairness: ${rec.pricing?.fairness_score}</span>
+        </div>
+        <div class="rats">${rec.rationale}</div>
+      </div>`;
+        });
+        document.getElementById("outputArea").innerHTML = html || `<div class="empty-state"><span>No recommendations returned.</span></div>`;
+      } catch (e) { stopLoading(Date.now() - t0); renderError(e.message); }
+    }
+
+    // ── Ack ───────────────────────────────────────────────────────────────
+    async function runAck() {
+      startLoading();
+      const payload = {
+        booking_id: document.getElementById("f_a_bid").value,
+        location_id: document.getElementById("f_a_loc").value,
+        flag_shown: document.getElementById("f_a_flag").value,
+        acknowledged: document.getElementById("f_a_ack").value === "true",
+        user_pseudonym: "a3f2c1b4d5e6f7a8b9c0"
+      };
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/booking/acknowledge`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        const ms = Date.now() - t0; stopLoading(ms);
+        const d = await r.json();
+        document.getElementById("outputArea").innerHTML = `
+      <div class="flag-display GREEN" style="margin-bottom:16px">
+        <div class="flag-icon">✍</div>
+        <div>
+          <div class="flag-label" style="font-size:1rem">WRITTEN TO BLOCKCHAIN</div>
+          <div class="flag-explanation">User acknowledgement for booking ${d.booking_id} permanently recorded.</div>
+        </div>
+      </div>
+      ${d.blockchain_ref ? `<div class="chain-ref"><span>⛓</span><span>${d.blockchain_ref}</span></div>` : ""}
+      <div class="json-block">${syntaxHighlight(d)}</div>`;
+      } catch (e) { stopLoading(Date.now() - t0); renderError(e.message); }
+    }
+
+    // ── Health ────────────────────────────────────────────────────────────
+    async function runHealth() {
+      startLoading();
+      const t0 = Date.now();
+      try {
+        const r = await fetch(`${BASE}/health`);
+        const ms = Date.now() - t0; stopLoading(ms);
+        const d = await r.json();
+        const checks = d.checks || {};
+        let html = `<div class="metric-card" style="margin-bottom:16px">
+      <div class="val" style="color:${d.status === 'healthy' ? 'var(--green)' : 'var(--yellow)'}">${d.status?.toUpperCase()}</div>
+      <div class="lbl">Overall System Status</div>
+    </div>`;
+        Object.entries(checks).forEach(([k, v]) => {
+          const ok = v.includes("healthy");
+          const warn = v.includes("dev mode");
+          let icon = ok ? '✅' : (warn ? '⚠' : '❌');
+          let color = ok ? 'var(--green)' : (warn ? 'var(--yellow)' : 'var(--red)');
+          html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--border);border-radius:6px;margin-bottom:6px;font-size:0.78rem">
+        <span>${k}</span>
+        <span style="color:${color}">${icon} ${v}</span>
+      </div>`;
+        });
+        document.getElementById("outputArea").innerHTML = html;
+      } catch (e) { stopLoading(Date.now() - t0); renderError(e.message); }
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    async function geocodeLocation(qId, latId, lonId, locIdId, e) {
+      const query = document.getElementById(qId).value.trim();
+      if (!query) return;
+
+      const btn = e.currentTarget;
+      const originalText = btn.textContent;
+      btn.textContent = "⚙";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`);
+        const data = await res.json();
+        if (data && data.length > 0) {
+          const result = data[0];
+          const lat = parseFloat(result.lat).toFixed(4);
+          const lon = parseFloat(result.lon).toFixed(4);
+
+          let addrParts = result.display_name.split(',');
+          let countryCode = addrParts.pop().trim().substring(0, 2).toUpperCase();
+          if (countryCode.length < 2) countryCode = "XX";
+
+          let cityPart = query.split(',')[0].trim().substring(0, 3).toUpperCase();
+          if (cityPart.length < 3) cityPart = "CTY";
+
+          const randomNum = Math.floor(Math.random() * 99) + 1;
+          const fakeLocId = `${countryCode}-${cityPart}-${randomNum.toString().padStart(2, '0')}`;
+
+          document.getElementById(latId).value = lat;
+          document.getElementById(lonId).value = lon;
+          if (locIdId) document.getElementById(locIdId).value = fakeLocId;
+        } else {
+          alert("Location not found. Please try a different query.");
+        }
+      } catch (err) {
+        alert("Error finding location: " + err.message);
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    function renderError(msg) {
+      document.getElementById("outputArea").innerHTML = `
+    <div style="padding:16px;background:rgba(255,56,96,0.06);border:1px solid rgba(255,56,96,0.3);border-radius:8px;color:var(--red);font-size:0.78rem;line-height:1.5">
+      <strong>Connection Error</strong><br>${msg}<br><br>
+      Is the backend running? Try: <code>docker compose up -d</code>
+    </div>`;
+    }
+
+    function syntaxHighlight(obj) {
+      let json = JSON.stringify(obj, null, 2);
+      return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        let cls = 'number';
+        if (/^"/.test(match)) {
+          cls = /:$/.test(match) ? 'key' : 'string';
+        } else if (/true|false/.test(match)) {
+          cls = 'bool';
+        }
+        return `<span class="${cls}">${match}</span>`;
+      });
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────────
+    window.onload = () => {
+      switchTest("safety");
+      checkHealth();
+      setInterval(checkHealth, 30000);
+    };
+  </script>
+</body>
+
+</html>

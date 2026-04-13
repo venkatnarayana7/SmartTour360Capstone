@@ -1,0 +1,16 @@
+Running Test 1: Level 4 Advisory...
+Explanation: This route is flagged RED (0.36 risk). Primary driver: Level 4 State Department Advisory — Do Not Travel. Secondary: weather/event conditions (weather severity index at 95.0%). Suggested alternative: a safer destination with lower structural risk score.
+Flag: RED
+PASS
+
+Running Test 2: Level 2 + High AQI...
+Explanation: This route is flagged YELLOW (0.19 risk). Reason: Level 2 State Department Advisory (increased caution). Also noted: poor ambient air quality (AQI 110). Weather is otherwise nominal.
+Flag: YELLOW
+PASS
+
+Running Test 3: Level 1 (GREEN)...
+Explanation: GREEN: Safe to travel — weather/event conditions levels are within normal range (score: 15.0%, source: Open-Meteo real-time weather API (WMO weathercode)).
+Flag: GREEN
+PASS
+
+ALL TESTS PASSED!

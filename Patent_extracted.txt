@@ -1,0 +1,162 @@
+INVENTION DISCLOSURE FOR
+1. TITLE: TITLE: Safe and Sustainable Tourism for Recommending Ethical AI Decision Systems
+
+2. INTERNAL INVENTOR(S) / STUDENT(S):
+
+
+Signature (Mandatory): ___________________________
+
+Signature (Mandatory): ___________________________
+
+
+Signature (Mandatory): ___________________________
+
+Signature (Mandatory): ___________________________
+
+
+Signature (Mandatory): ___________________________
+
+
+Signature (Mandatory): ___________________________
+
+
+
+DESCRIPTION OF THE INVENTION
+This paper presents TicketKaru, an intelligent Ethical AI based Decision Support System for safe, sustainable and responsible tourism. The system makes use of Artificial Intelligence that collects information from IoT (Internet of Things) gadgets, historical incident databases, and contextual risk repositories, and sends actionable safety insights to the user.
+With AI analytics, up-to-the-minute weather and pricing data & blockchain-powered data security, the TicketKaru website is transforming how travelers plan and experience trips. A distinctive aspect of the invention is the AI-driven safety classification mechanism that evaluates a destination or travel route using past historical incidents (such as crime records, natural disasters, political unrest, and safety advisories) and dynamically generates a visual safety indicator (Green, Yellow, or Red) during the booking process itself.
+AI analyses real-time data from wearables and sensors based on Internet of Things (IoT) for safe travelling of the TicketKaru users. Localized weather APIs deliver immediate notifications about environmental or climate-related matters, while historical incident intelligence allows users to assess long-term safety risks associated with a tourist location even before travel confirmation.
+Core Components of the Invention
+Ethical AI Decision System:
+A module that uses explainable AI and interpretable machine learning algorithms has been developed to create recommendations for routes or destinations that are clear and transparent, impartial and free from bias, and incorporate risk.
+
+An innovative aspect of this module is the ability to utilize historical incident data (crime records, disaster history, etc.), and real-time contextual safety indicators to dynamically categorize each route or tourist destination selected by a user into one of three safety flags: Red, Yellow, Green.
+
+The historical booking data that is being used as input into the AI decision-making system, in conjunction with previous safety incidents, will provide users with a clear understanding of the reason(s) for assigning a specific safety flag to a route or tourist area.
+
+Blockchain Security Framework:
+In addition to being used as a secure, immutable method for maintaining transaction records, the decentralized integrity of this blockchain framework will ensure that the results of safety evaluations (Red–Yellow–Green), booking decisions, and user acknowledgements are maintained; not only for the purpose of protecting the authenticity of data and the anonymity of tourists, but also ensuring that there is a transparent channel of communication established between tourists and service providers when using these technologies.
+
+Edge Computing Infrastructure:
+The current invention employs an edge computing (distributed computing) module for executing instantaneous safety analyses and generating flags as close to the original data source as possible, which reduces latency and enhances operational efficiency since they will be available through the booking process. This way, a Red, Yellow, or Green safety indicator can be displayed to the user at the time of booking, even when there is an unstable or limited communication network, and still allows for the person's data security to be preserved. 
+
+Dynamic Pricing and Weather Intelligence APIs:
+A predictive analytics engine leverages Artificial Intelligence to evaluate changing pricing trends and weather patterns. Dynamic Pricing APIs and Weather Intelligence APIs work in collaboration with a Safety Classification Module to provide an accurate price and weather forecast relative to a person's given safety flag so that when a person is making decisions on purchases, they can consider the effect of their purchase on price, climate, and safety all at once. 
+
+Decentralized Mesh Communication Network:
+This component utilizes a wireless sensor network with a decentralized mesh network architecture to provide high fault tolerance. It allows for continuous exchange of safety data between various locations necessary to reliably generate ongoing Red–Yellow–Green flag information, regardless of whether or not there is adequate infrastructure in place, such as in a remote environment or emergency situation. It will also facilitate reliable peer-to-peer communication and keep all parties in synchronisation with one another.
+
+
+Unique Attributes of the Invention
+Historical Incident–Based Safety Classification (Primary Novelty)
+This feature presents AI-generated, color-coded safety alerts (Green, Yellow, Red) to the user at the moment of booking a holiday or tour package for a selected place or route. The alerts are generated by analyzing historical incident data associated with the destination, combined with real-time environmental and contextual information.
+Green Alert – Safe Zone
+ Indicates that the selected destination or route has a historically safe record with minimal incidents.
+Yellow Alert – Moderate Risk Zone
+ Indicates that the destination or route has experienced certain historical incidents, but travel is generally permissible with caution and awareness.
+Red Alert – High-Risk / Danger Zone
+ Indicates that the destination or route has a significant history of safety-related incidents and may pose a potential risk to travelers.
+
+If a Red Alert is generated, the system proactively recommends safer alternative destinations or routes to the same or nearby tourist locations.
+
+PROBLEM ADDRESSED BY THE INVENTION
+The innovation solves numerous problems in contemporary travel planning, security risk evaluation and online transaction operation. Current travel solutions are mainly based on ticketing and route selection without considering or using smart, responsible and real-time decision support services. Today travellers have to deal with numerous issues including unsafe, inconvenience, high cost and leak information. With the use of an ethical Artificial Intelligence (AI) based, secure and responsive digital infrastructure TicketKaru can solve these issues.
+Lack of Real-Time Safety Insights for Travelers
+Problem Statement: There is no available (immediate) data-driven evaluation to ensure safe routes for users in many existing travel booking systems. An average person doesn’t know about weather problems, roads conditions or crime -prone localities etc. and any unanticipated situations too. This leads to impractical transportation decisions.
+Solution we are bringing: TicketKaru’s Ethical AI technology ie mesh connected IoT data delivering live insights, addresses this by offering instantaneous, ‘Readable’ Safety assessments & alerts (Green-Yellow-Red) and safer travel routes.
+ Absence of Transparent and Ethical AI Decision-Making
+Problem Statement: Traditional recommender systems are essentially considered as “black boxes” whose inside-oriented systems made biased, obscure decisions based on their hidden algorithm’s decisions [14, 15]. This opacity erodes confidence of users and it could result in biased or risky travel suggestions.
+Solution we are bringing: TicketKaru solves this issue by deploying explainable, ethical AI models that deliver clear, unbiased, accountable and interpretable travel insights.
+
+Objectives of the Invention
+The objective of the TicketKaru will be to establish a traveling safety, planning efficiency, and overall travel security, transparency and responsibility within tourism, using the Travel Safety as a Decision Support System, through the use of Ethical Artificial Intelligence.
+This innovation seeks to integrate Data Management and Data Access technology, Artificial Intelligence, Global Positioning Systems, Blockchain, and Decentralized Networks into delivering a smart, real-time, reliable and trustworthy travel experience. In addition, throughout the booking process, real-time guidance will visually inform users on the traveler's general safety. There are several specific design objectives for the TicketKaru system: 
+
+1. To provide provide intelligent, flag-based safety assessment of travel routes and destinations
+Develop an AI-based system that analyzes real-time IoT data (for example, current weather) along with historical event records, crime data (police reports), and the history of prior risk events associated with that route or tourist location to result in easily understood color-coded safety warnings:
+
+Green Flag – Safe/Low Risk Travel Route/Destination 
+Yellow Flag – Moderate Risk/Travel Cautiously 
+Red Flag – High Risk/Unsafe Conditions 
+This specific design objective allows users to obtain immediate and simple safety indicators while making a booking for their own benefit and peace of mind.
+2. To ensure ethical, unbiased, and explainable flag generation and decision-making
+To develop interpretable and accountable AI-based algorithms that make transparent recommendations about the use of routes, travel time estimations or cost, thus guaranteeing fairness and ethical behaviour.
+3. To establish tamper-proof and highly secure digital transactions using blockchain technology
+To safeguard user anonymity, the travel history, and payment data with blockchain technology's decentralization, immutability and transparency.
+
+2. STATE OF THE ART / RESEARCH GAP / NOVELTY:
+Existing tourism recommendation systems are frequently based on centralized AI algorithms and they are being utilized in the context of restricted, sampled user data. Such systems are subject to the bias problem, its transparency and data privacy is weak. Besides, the vast majority of the existing solutions do not consider sustainability and ethical issues in tourism planning. Existing work Some of the model explanation and recommendations use data analytics such as [37–39], but there is no guarantee a priori that fairness, decentralizability or explainability are achieved, especially in remote or underdeveloped regions.
+
+3. DETAILED DESCRIPTION
+The invention described herein “TicketKaru: Ethical AI-Based Smart Tourism Ecosystem”, creates an innovative architecture designed for the advancement of safe, sustainable and ethical tourism. The system comprises a set of intelligent sub-components that guarantee an open, fair and private experience for the travelers.
+The TicketKaru architecture consists of the following interconnected modules:
+Ethical AI Analysis Module –
+It’s the core of the system – a method for how to represent user preferences, trip patterns and what have you inclusive explanations not unjustified choices in machine learning. AI makes the decisions transparent and fair, from a sustainability point of view.
+
+Data Input and API Integration Layer –
+ This layer collects real-world data from reliable sources, like weather APIs to travel advisories and price prediction services. This is the ability of the AI to give dynamic and context-adapted suggestions.
+
+Blockchain Verification Layer –
+Blockchain maintains the integrity and security of data by documenting all transactions and user interactions on an immutable public ledger. It promotes trust between travelers and service providers.
+
+
+Decentralized Communication Network –
+This module sustains low-latency connectivity through decentralized mesh networks, so you’ll be up and running no matter how far off-grid you are.
+Combined, these modules comprise a privacy-first, scalable and sustainable tourism ecosystem which both equips travellers to make secure, personalised and ethically based travel decisions in real-time.
+
+RESULTS AND ADVANTAGES
+The findings of the invention also provide a valuable contribution to ethical, data based and sustainable tourism management. The TicketKaru system offers ethical, secure and transparent travel-filled recommendations by a combination integrating Ethical AI, Blockchain, AR and Decentralized Communication modules.
+The results are analyzed by multiple metrics covering aspects such as safety, sustainability and user experience. The parameters analyzed for system validation are detailed as follows:
+
+Table 1: Parameters Considered for Evaluation
+
+
+These recommendations are generated by AI-engine, which process data from various APIs and user profiles, apply ethical decision rules to ensure transparency, fairness and sustainability.
+
+For instance:
+IF (Destination is Environmentally Friendly) AND (Weather Risk is Low) AND (Pricing Prediction be Fair)
+THEN (Recommend Place with Ethical Score = High and Safety Index = Stable)
+The performance of the proposed TicketKaru ecosystem is evaluated in terms of:
+Transparency Accuracy (%) – The degree to which your system justifies decisions made by powerful algorithms and AI.
+Response Time (ms) – How fast AI generated safety and pricing recommendations are produced.
+Sustainability Index (%) – Reduction in eco-impact per suggestion.
+User Trust Rating – The trust level of the users on the AI and blockchain based decisions.
+Advantages of the Invention
+Promotes ethical and transparent decision-making.
+Delivers safety alerts and green travel suggestions as you drive.
+Use of blockchain-secured data for privacy and trust.
+Provides stable and dynamic price forecast.
+Seamless connection even in low network areas.
+Expansion and Future Scope
+The proposed system has a high potential of expanding and integrating with other domains like smart city, tourism department and global sustainability task force. Through working with these domains, it is possible for the platform to add value based on pre-existing data and foster green development.
+In the next iteration, it could also integrate AI-powered environment impact prediction to forecast and prevent possible ecological issues. Broader support for areas such as hospitality, transit and traffic management services will mean that it can become even more widely-used, a one-stop solution to sustainable urban expansion and smart development.
+
+WORKING PROTOTYPE / DESIGN / COMPOSITION
+Working prototype is not ready. It will take at least a year to complete it.
+
+EXISTING DATA
+The following sources of information from known and certified expert data will be employed during model initiation:
+1. Travel Industry Experts
+Standard travel safety guidelines
+Seasonal travel risk patterns
+Price variation behaviour
+Hidden cost structures
+Responsible tourism practices
+2. Tourism & Sustainability Experts
+Environmental impact of travel
+Sustainable travel rating standards
+Eco-friendly accommodation & transport parameters
+USE AND DISCLOSURE (IMPORTANT): Please answer the following questions:
+
+Provide links and dates for such actions if the information has been made public (Google, research papers, YouTube videos, etc.) before sharing with us:
+ NA
+Provide the terms and conditions of the MOU also if the work is done in collaboration within or outside university (Any Industry, other Universities, or any other entity):
+ NA
+Potential Chances of Commercialization:
+Yes, there is a commercial opportunity for the invention. The platform provides an AI-based responsible and sustainable tourism management. It can be linked to travel agents, tourism offices and hotel chains. The model advances traveller safety and trust, it is also predicated on sustainability – which gives it significant inherent value for worldwide acceptance.
+List of Companies Which Can Be Contacted for Commercialization (with Website Links):
+
+KEYWORDS
+• AI driven Approach
+• Ethical Artificial Intelligence
+• Sustainable Tourism
+• Blockchain Security

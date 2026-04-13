@@ -1,0 +1,4 @@
+Cold Pricing Latency: 4.63 ms :: 200
+Cold Recommendations Latency: 4.77 ms :: 200
+Warm Pricing Latency: 3.17 ms :: 200
+Warm Recommendations Latency: 3.98 ms :: 200

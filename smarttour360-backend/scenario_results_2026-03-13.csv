@@ -1,0 +1,5 @@
+Scenario,Location,Flag,Risk Score,Explanation,Response MS,Timestamp
+S1-Ideal,JP-TYO-01,GREEN,0.084,"GREEN: Safe to travel — weather/event conditions levels are within normal range (score: 15.0%, sourc...",8819.34,1773354473.5363708
+S2-EcoUnsafe,SY-ALP-99,RED,0.8034,"Travel not recommended — critical crime/incident history risk: crime index at 100.0% (score: 100.0%,...",1907.52,1773354478.220312
+S3-SafeUnsustain,AE-DXB-01,RED,0.7388,Travel not recommended — critical weather/event conditions risk: weather severity index at 100.0% (s...,1326.7,1773354482.1124883
+S4-WorstCase,AF-KBL-99,RED,0.8027,"Travel not recommended — critical crime/incident history risk: crime index at 100.0% (score: 100.0%,...",1090.57,1773354485.7759426
